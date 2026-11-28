@@ -25,7 +25,13 @@
             <li><strong>Facility Search</strong> (user control) lets a user search that list by city or ZIP code.</li>
             <li><strong>Pharmacy Search</strong> (Web service) finds the nearest pharmacy, clinic, hospital, or doctor's office to a ZIP code.</li>
         </ul>
-
+        <h2>Access</h2>
+        <p>
+            The Member page is for registered users, and the Staff page is for administrators.
+            If you are not logged in, you will be sent to the Login page first.
+        </p>
+        <asp:Button ID="btnMember" runat="server" Text="Member page" PostBackUrl="~/Member.aspx" CssClass="btn btn-primary" />
+        <asp:Button ID="btnStaff" runat="server" Text="Staff page" PostBackUrl="~/Staff.aspx" CssClass="btn btn-secondary" />
         <p><strong>Usage:</strong> every component has a TryIt section further down this page.
          </p>
 

@@ -13,6 +13,24 @@ namespace CSE445_Proj_5_WebPage {
     public partial class _Default {
 
         /// <summary>
+        /// btnMember control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnMember;
+
+        /// <summary>
+        /// btnStaff control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnStaff;
+
+        /// <summary>
         /// lblFacilityCount control.
         /// </summary>
         /// <remarks>
