@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- default generated sample data -->
+<Facilities>
+  <Facility>
+    <Name>Desert Valley Medical Center</Name>
+    <Type>Hospital</Type>
+    <Address>100 Main St</Address>
+    <City>Tempe</City>
+    <Zip>85281</Zip>
+  </Facility>
+  <Facility>
+    <Name>Lakeside Urgent Care</Name>
+    <Type>Urgent Care</Type>
+    <Address>220 Lake Dr</Address>
+    <City>Tempe</City>
+    <Zip>85282</Zip>
+  </Facility>
+  <Facility>
+    <Name>Sunrise Family Clinic</Name>
+    <Type>Clinic</Type>
+    <Address>45 Sunrise Ave</Address>
+    <City>Mesa</City>
+    <Zip>85201</Zip>
+  </Facility>
+  <Facility>
+    <Name>Mesa General Hospital</Name>
+    <Type>Hospital</Type>
+    <Address>900 Center Rd</Address>
+    <City>Mesa</City>
+    <Zip>85202</Zip>
+  </Facility>
+  <Facility>
+    <Name>Phoenix Community Health</Name>
+    <Type>Clinic</Type>
+    <Address>12 Central Ave</Address>
+    <City>Phoenix</City>
+    <Zip>85004</Zip>
+  </Facility>
+</Facilities>

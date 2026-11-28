@@ -1,0 +1,14 @@
+C:\Users\Daniel\source\repos\CareConnect\PharmacyService\bin\PharmacyService.dll.config
+C:\Users\Daniel\source\repos\CareConnect\PharmacyService\bin\PharmacyService.dll
+C:\Users\Daniel\source\repos\CareConnect\PharmacyService\bin\PharmacyService.pdb
+C:\Users\Daniel\source\repos\CareConnect\PharmacyService\obj\Debug\PharmacyService.csproj.AssemblyReference.cache
+C:\Users\Daniel\source\repos\CareConnect\PharmacyService\obj\Debug\PharmacyService.csproj.CoreCompileInputs.cache
+C:\Users\Daniel\source\repos\CareConnect\PharmacyService\obj\Debug\PharmacyService.dll
+C:\Users\Daniel\source\repos\CareConnect\PharmacyService\obj\Debug\PharmacyService.pdb
+C:\Users\Daniel\source\repos\CSE445_Proj_5_WebPage\PharmacyService\bin\PharmacyService.dll.config
+C:\Users\Daniel\source\repos\CSE445_Proj_5_WebPage\PharmacyService\bin\PharmacyService.dll
+C:\Users\Daniel\source\repos\CSE445_Proj_5_WebPage\PharmacyService\bin\PharmacyService.pdb
+C:\Users\Daniel\source\repos\CSE445_Proj_5_WebPage\PharmacyService\obj\Debug\PharmacyService.csproj.AssemblyReference.cache
+C:\Users\Daniel\source\repos\CSE445_Proj_5_WebPage\PharmacyService\obj\Debug\PharmacyService.csproj.CoreCompileInputs.cache
+C:\Users\Daniel\source\repos\CSE445_Proj_5_WebPage\PharmacyService\obj\Debug\PharmacyService.dll
+C:\Users\Daniel\source\repos\CSE445_Proj_5_WebPage\PharmacyService\obj\Debug\PharmacyService.pdb
