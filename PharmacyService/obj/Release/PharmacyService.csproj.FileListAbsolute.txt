@@ -1,7 +1,0 @@
-C:\Users\Daniel\source\repos\CareConnect\PharmacyService\bin\PharmacyService.dll.config
-C:\Users\Daniel\source\repos\CareConnect\PharmacyService\bin\PharmacyService.dll
-C:\Users\Daniel\source\repos\CareConnect\PharmacyService\bin\PharmacyService.pdb
-C:\Users\Daniel\source\repos\CareConnect\PharmacyService\obj\Release\PharmacyService.csproj.AssemblyReference.cache
-C:\Users\Daniel\source\repos\CareConnect\PharmacyService\obj\Release\PharmacyService.csproj.CoreCompileInputs.cache
-C:\Users\Daniel\source\repos\CareConnect\PharmacyService\obj\Release\PharmacyService.dll
-C:\Users\Daniel\source\repos\CareConnect\PharmacyService\obj\Release\PharmacyService.pdb
