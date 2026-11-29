@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<reviews>
+  <review>
+	  
+    <facility_id>1</facility_id>
+    <user_name>guest</user_name>
+    <rating>8</rating>
+    <comment>Short wait and friendly front desk.</comment>
+    <date>2026-11-14</date>
+  </review>
+  <review>
+	  
+    <facility_id>1</facility_id>
+    <user_name>sample_user</user_name>
+    <rating>6</rating>
+    <comment>Parking was hard to find but the care was good.</comment>
+    <date>2026-11-15</date>
+  </review>
+	
+  <review>
+    <facility_id>3</facility_id>
+    <user_name>guest</user_name>
+    <rating>9</rating>
+	  
+    <comment>Pharmacy had my prescription ready on time.</comment>
+    <date>2026-11-15</date>
+  </review>
+</reviews>
+
+

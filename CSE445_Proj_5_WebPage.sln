@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSE445_Proj_5_WebPage", "We
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PharmacyService", "PharmacyService\PharmacyService.csproj", "{D64B04AF-81B3-4811-9E53-048651A13301}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "review_service", "review_service\review_service.csproj", "{8E2B6C41-5D3A-4F0E-9B1C-7A2D4E6F8A01}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{D64B04AF-81B3-4811-9E53-048651A13301}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D64B04AF-81B3-4811-9E53-048651A13301}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D64B04AF-81B3-4811-9E53-048651A13301}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E2B6C41-5D3A-4F0E-9B1C-7A2D4E6F8A01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E2B6C41-5D3A-4F0E-9B1C-7A2D4E6F8A01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E2B6C41-5D3A-4F0E-9B1C-7A2D4E6F8A01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E2B6C41-5D3A-4F0E-9B1C-7A2D4E6F8A01}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

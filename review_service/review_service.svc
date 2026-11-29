@@ -1,0 +1,1 @@
+<%@ ServiceHost Language="C#" Debug="true" Service="review_service.review_svc" CodeBehind="review_service.svc.cs" %>
