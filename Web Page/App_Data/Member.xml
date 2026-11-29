@@ -1,3 +1,8 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Members>
+  <Account>
+    <Username>testMember</Username>
+    <PasswordHash>8OTC92xYkW7CWPJGhRvqCR0U1CR6L8PhhpRGGxgW4Ts=</PasswordHash>
+    <PatientId>ced78280-10f2-41aa-9b54-3d1bb173bcc8</PatientId>
+  </Account>
 </Members>

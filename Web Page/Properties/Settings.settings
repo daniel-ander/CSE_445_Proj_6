@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="CSE445_Proj_5_WebPage.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="CSE445_Proj_5_WebPage_PatientProfileReference_PatientProfileService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://localhost:44337/PatientProfileService.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

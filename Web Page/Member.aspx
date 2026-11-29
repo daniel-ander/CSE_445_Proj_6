@@ -2,7 +2,30 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h2>Member Page</h2>
-    <p>This page is for registered members. (Stub: member functions go here, e.g. saved facilities and reviews.)</p>
+    <p>Manage your patient profile</p>
+
     <p>Signed in as: <asp:Label ID="lblUser" runat="server" /></p>
     <asp:Button ID="btnSignOut" runat="server" Text="Sign out" OnClick="btnSignOut_Click" />
+
+    <hr />
+    <asp:Panel runat="server" ID="pnlProfile">
+        <h3>Patient Profile</h3>
+
+        <asp:Label runat="server" Text="Name:" />
+        <asp:TextBox runat="server" ID="txtName" />
+        <br /><br />
+
+        <asp:Label runat="server" Text="Email:" />
+        <asp:TextBox runat="server" ID="txtEmail" />
+        <br /><br />
+
+        <asp:Label runat="server" Text="ZipCode:" />
+        <asp:TextBox runat="server" ID="txtZipCode" />
+        <br /><br />
+
+        <asp:Button runat="server" ID="btnSaveProfile" Text="Save Profile" OnClick="btnSaveProfile_Click" />
+        <br /><br />
+
+        <asp:Label runat="server" ID="lblMessage" />
+    </asp:Panel>
 </asp:Content>

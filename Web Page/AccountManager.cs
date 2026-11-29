@@ -132,5 +132,60 @@ namespace CSE445_Proj_5_WebPage
                 return true;
             }
         }
+
+        /// <summary>
+        /// retrieves a members patient ID
+        /// </summary>
+        public static string GetPatientId(string username)
+        {
+            lock (fileLock)
+            {
+                XElement account = FindAccount(MemberPath, username);
+
+                if (account == null)
+                {
+                    return null;
+                }
+
+                return (string)account.Element("PatientId");
+            }
+        }
+
+        /// <summary>
+        /// sets a patient identifier to a member in member.xml
+        /// </summary>
+        public static bool SetPatientId(string username, string patientId)
+        {
+            if (string.IsNullOrWhiteSpace(patientId))
+            {
+                return false;
+            }
+
+            lock (fileLock)
+            {
+                XDocument document = XDocument.Load(MemberPath);
+                
+                XElement account = document.Root.Elements("Account").FirstOrDefault(ac => 
+                    string.Equals((string)ac.Element("Username"), username, StringComparison.OrdinalIgnoreCase)
+                );
+                
+
+                if (account == null)
+                {
+                    return false;
+                }
+
+                /// patientId needs to already be empty
+                if (!string.IsNullOrWhiteSpace((string)account.Element("PatientId")))
+                {
+                    return false;
+                }
+
+                account.SetElementValue("PatientId", patientId);
+                document.Save(MemberPath);
+
+                return true;
+            }
+        }
     }
 }
