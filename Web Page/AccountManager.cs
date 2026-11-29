@@ -97,5 +97,40 @@ namespace CSE445_Proj_5_WebPage
                 return null;
             }
         }
+
+        /// <summary>
+        /// Registers a new member and saves their hashed password
+        /// </summary>
+        public static bool RegisterMember(string username, string password)
+        {
+            if(string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            {
+                return false;
+            }
+
+            username = username.Trim();
+
+            lock (fileLock)
+            {
+                // no duplicate usernames
+                if (FindAccount(StaffPath, username) != null || FindAccount(MemberPath, username) != null)
+                {
+                    return false;
+                }
+
+                XDocument document = XDocument.Load(MemberPath);
+
+                XElement account = new XElement(
+                    "Account",
+                    new XElement("Username", username),
+                    new XElement("PasswordHash", PasswordHasher.HashPassword(password))
+                );
+
+                document.Root.Add(account);
+                document.Save(MemberPath);
+
+                return true;
+            }
+        }
     }
 }

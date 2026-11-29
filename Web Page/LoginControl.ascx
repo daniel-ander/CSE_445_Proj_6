@@ -14,4 +14,6 @@
 <asp:Button runat="server" ID="btnLogin" Text="Login" OnClick="btnLogin_Click" />
 <br /><br />
 
+<asp:HyperLink runat="server" NavigateUrl="~/Register.aspx" Text="Create an account" />
+
 <asp:Label runat="server" ID="lblLoginResult" />
