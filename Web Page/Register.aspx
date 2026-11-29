@@ -15,9 +15,21 @@
     <asp:TextBox runat="server" ID="txtConfirmPassword" TextMode="Password" />
     <br /><br />
 
+    <%--    captcha (Nathan): image comes from captcha_image.ashx, code is kept in session state --%>
+    <asp:Image runat="server" ID="img_captcha" AlternateText="captcha" />
+
+    <asp:Button runat="server" ID="btn_new_captcha" Text="New code" OnClick="on_new_captcha_click" CausesValidation="false" />
+    <br />
+
+    <asp:Label runat="server" Text="Type the code above:" />
+
+    <asp:TextBox runat="server" ID="txt_captcha" MaxLength="5" autocomplete="off" />
+    <br /><br />
+
     <asp:Button runat="server" ID="btnRegister" Text="Register" OnClick="btnRegister_Click" />
     <br /><br />
 
     <asp:Label runat="server" ID="lblMessage" />
+
 
 </asp:Content>

@@ -35,7 +35,12 @@ namespace CSE445_Proj_5_WebPage
                 return;
             }
 
-            // TODO: Nathan needs to implement captcha verification before member is registered
+            // captcha check (Nathan): typed code must match the one captcha_image.ashx saved in session
+            if (!check_captcha(txt_captcha.Text))
+            {
+                lblMessage.Text = "Captcha code is incorrect, try the new code.";
+                return;
+            }
 
             if(!AccountManager.RegisterMember(username, password))
             {
@@ -45,5 +50,49 @@ namespace CSE445_Proj_5_WebPage
 
             Response.Redirect("~/Login.aspx");
         }
+
+
+        // ==== captcha (Nathan) ===================>
+
+        // runs after the click handlers, so every time the page is shown
+
+        // the image url changes and the browser asks for a brand new code
+        protected void Page_PreRender(object sender, EventArgs e)
+        {
+            img_captcha.ImageUrl = "~/captcha_image.ashx?t=" + DateTime.Now.Ticks;
+
+            txt_captcha.Text = "";
+        }
+
+
+        // "New code" button, the PreRender above already loads a new image
+        protected void on_new_captcha_click(object sender, EventArgs e)
+        {
+            lblMessage.Text = "";
+        }
+
+
+        // compares the typed code with the session one (not case sensitive).
+
+        // the session code is removed right away so each code only works once
+        private bool check_captcha(string typed_code)
+        {
+
+            // my_var1 = code the image handler stored
+            string my_var1 = Session[review_app.captcha_image.session_key] as string;
+
+            Session.Remove(review_app.captcha_image.session_key);
+
+            if (string.IsNullOrEmpty(my_var1) || string.IsNullOrWhiteSpace(typed_code))
+            {
+
+
+                return false;
+            }
+
+            return string.Equals(my_var1, typed_code.Trim(), StringComparison.OrdinalIgnoreCase);
+        }
+
+
     }
 }
