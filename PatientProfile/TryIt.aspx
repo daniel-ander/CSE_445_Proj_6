@@ -1,5 +1,4 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TryIt.aspx.cs" Inherits="PatientProfile.TryIt" %>
-<%@ Register Src="~/LoginControl.ascx" TagPrefix="trevor" TagName="PatientLogin" %>
 
 <!DOCTYPE html>
 
@@ -38,8 +37,7 @@
         </div>
         <hr /><hr />
         <div>
-            <h2>Login User Control</h2>
-            <trevor:PatientLogin runat="server" ID="Login" />
+            <h2>Login User Control (moved to CSE445_Proj_5_WebPage)</h2>
         </div>
         <hr /><hr /><hr />
         <div>

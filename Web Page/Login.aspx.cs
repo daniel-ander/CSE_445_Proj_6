@@ -1,5 +1,4 @@
 using System;
-using System.Web.Security;
 
 namespace CSE445_Proj_5_WebPage
 {
@@ -11,21 +10,6 @@ namespace CSE445_Proj_5_WebPage
             if (Request.IsAuthenticated)
             {
                 Response.Redirect("~/Default.aspx");
-            }
-        }
-
-        protected void btnLogin_Click(object sender, EventArgs e)
-        {
-            // TODO: replace with XML helper (Member.xml / Staff.xml) and hashed password check.
-            // Temporary hard-coded check so the redirect flow can be tested.
-            if (txtUser.Text == "TA" && txtPass.Text == "Cse445!")
-            {
-                // Sends the user back to the page they originally requested (ReturnUrl).
-                FormsAuthentication.RedirectFromLoginPage(txtUser.Text, false);
-            }
-            else
-            {
-                lblMessage.Text = "Invalid username or password.";
             }
         }
     }
