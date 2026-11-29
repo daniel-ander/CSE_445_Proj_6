@@ -60,6 +60,18 @@
                     <li><code>1234</code> with any type returns "Error: zipcode must be 5 digits."</li>
                 </ul>
             </li>
+            <li>Staff page (TryIt 4). Click <em>Staff page</em> and log in as <code>TA</code> / <code>Cse445!</code>.
+                <ul>
+                    <li>A wrong password, for example <code>TA</code> / <code>wrong</code>, shows "Invalid username or password."</li>
+                    <li>Add a facility: <code>Test Clinic</code>, Clinic, <code>1 Test St</code>, <code>Tempe</code>, <code>85281</code>.
+                        It appears in the list. Back on this page, TryIt 1 reports 6 facilities and TryIt 2 returns 3 for <code>Tempe</code>.</li>
+                    <li>Add the same facility again. The page shows "A facility with that name and ZIP code already exists."</li>
+                    <li>A ZIP code such as <code>123</code> shows "ZIP must be 5 digits."</li>
+                    <li>Click <em>Remove</em> next to Test Clinic. The counts return to 5 and 2.</li>
+                    <li>A logged-in member who is not on the staff list is sent back to this page with a "no staff access" message.</li>
+                </ul>
+                The counts in steps 1 and 2 assume the default facility list. Staff changes are saved, so they change these counts.
+            </li>
             <li>On the <a href="<%= ProfileTryItUrl %>">Patient Profile TryIt page</a>:
                 <ul>
                     <li>HashPassword: enter <code>Test123!</code>. It returns a Base64 SHA-256 hash.</li>
@@ -161,6 +173,15 @@
                 <td>none (shows a result message in the control)</td>
                 <td>Reusable login form that verifies credentials with the PasswordSecurity DLL. Test credentials: testPatient / test.</td>
                 <td><a href="<%= ProfileTryItUrl %>">Patient Profile TryIt</a></td>
+            </tr>
+            <tr>
+                <td>Daniel Anderson</td>
+                <td>ASPX page (Staff.aspx) with XML storage</td>
+                <td>Add facility, Remove facility</td>
+                <td>name, address, city (string); type (string, from a list); ZIP (string, 5 digits)</td>
+                <td>Updated facility list (saved to Facilities.xml and Application state)</td>
+                <td>Staff-only page that edits the facility list. Changes are written to Facilities.xml and appear right away in Facility Search. Members who are not staff are sent back to this page.</td>
+                <td>TryIt 4: <a href="Staff.aspx">Staff page</a> (log in as TA)</td>
             </tr>
             <%-- Nathan: facility review service and rating control rows go here. --%>
         </table>

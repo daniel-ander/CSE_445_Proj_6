@@ -29,5 +29,10 @@ namespace CSE445_Proj_5_WebPage {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+
+        /// <summary>
+        /// lvNavLogin control (login state on the right side of the nav bar).
+        /// </summary>
+        protected global::System.Web.UI.WebControls.LoginView lvNavLogin;
     }
 }
