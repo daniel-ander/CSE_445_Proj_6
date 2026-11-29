@@ -15,6 +15,10 @@
         <p><strong>WebStrar deployment URL:</strong>
             <a href="<%= Request.Url.AbsoluteUri %>"><%= Request.Url.AbsoluteUri %></a></p>
 
+        <p><strong>WebStar Patient Profile Web Service:</strong>
+            <a href="../Page7/PatientProfileService.asmx">Patient Profile Web Service</a>
+        </p>
+
         <h2>About</h2>
         <p>
             This application helps a user find nearby healthcare facilities and pharmacies,
