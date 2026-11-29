@@ -10,11 +10,27 @@ namespace CSE445_Proj_5_WebPage {
     public partial class _Default : Page {
 
         /// <summary>
+        /// Link to the Patient Profile TryIt page, which is hosted by the PatientProfileWeb project.
+        /// Local: that project's IIS Express address. WebStrar: a sibling folder of this site.
+        /// TODO: set the folder name once the profile service's WebStrar folder is decided.
+        /// </summary>
+        protected string ProfileTryItUrl {
+            get {
+                return Request.Url.IsLoopback
+                    ? "https://localhost:44337/TryIt.aspx"
+                    : new Uri(Request.Url, "../PatientProfile/TryIt.aspx").AbsoluteUri;
+            }
+        }
+
+        /// <summary>
         /// Runs on every page load. (TryIt 1).
         /// </summary>
         protected void Page_Load(object sender, EventArgs e) {
             List<Facility> facilities = Application["Facilities"] as List<Facility>;
             object loadedAt = Application["FacilitiesLoadedAt"];
+
+            // Staff.aspx sends non-staff users here with ?denied=staff
+            lblDenied.Visible = Request.QueryString["denied"] == "staff";
 
             lblFacilityCount.Text = facilities == null
                 ? "Facilities not loaded."

@@ -22,6 +22,11 @@ namespace CSE445_Proj_5_WebPage {
         protected global::System.Web.UI.WebControls.Button btnMember;
 
         /// <summary>
+        /// lblDenied control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblDenied;
+
+        /// <summary>
         /// btnStaff control.
         /// </summary>
         /// <remarks>

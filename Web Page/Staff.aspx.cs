@@ -7,9 +7,15 @@ namespace CSE445_Proj_5_WebPage
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // TODO: authorization check. Confirm the signed-in user is listed in Staff.xml
-            // (e.g. via the XML helper) and redirect members who are not staff.
-            lblUser.Text = User.Identity.Name;
+            // Authorization: Web.config already blocks anonymous users. This also blocks
+            // logged-in members who are not listed in Staff.xml.
+            if (AccountManager.GetRole(User.Identity.Name) != "Staff")
+            {
+                Response.Redirect("~/Default.aspx?denied=staff", true);
+                return;
+            }
+
+            lblUser.Text = Server.HtmlEncode(User.Identity.Name);
         }
 
         protected void btnSignOut_Click(object sender, EventArgs e)
