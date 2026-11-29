@@ -1,0 +1,67 @@
+<!-- Nathan's rows for the Service Directory table on Default.aspx.
+     Paste them inside Daniel's <table class="table table-bordered dir"> after his last </tr>.
+     All TryIt links go to review_tryit.aspx (Nathan's TryIt page, uses Site.Master). -->
+
+            <tr>
+                <td>Nathan</td>
+                <td>Web service (WCF/SOAP, review_service.svc)</td>
+                <td>add_review</td>
+                <td>facility_id (int): position in Facilities.xml, 1-5; user_name (string); rating (int): 1-10; comment (string): max 500 chars</td>
+                <td>string: "Review saved" or the reason it was rejected</td>
+                <td>Validates a review and stores it in Reviews.xml on the server (XML permanent storage). Used by the rating form on the Member page. Deployed at: http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website20/Page10/review_service.svc</td>
+                <td><a href="review_tryit.aspx#tryit_service">TryIt 4</a></td>
+            </tr>
+            <tr>
+                <td>Nathan</td>
+                <td>Web service (WCF/SOAP, review_service.svc)</td>
+                <td>get_reviews</td>
+                <td>facility_id (int)</td>
+                <td>string[]: one line per review, "user | rating/10 | comment | date"</td>
+                <td>Reads every review of a facility from Reviews.xml. Listed under the selected facility on the Member page.</td>
+                <td><a href="review_tryit.aspx#tryit_service">TryIt 4</a></td>
+            </tr>
+            <tr>
+                <td>Nathan</td>
+                <td>Web service (WCF/SOAP, review_service.svc)</td>
+                <td>get_average_rating</td>
+                <td>facility_id (int)</td>
+                <td>double: average rounded to 2 decimals, 0 when there are no reviews</td>
+                <td>Average rating of a facility. Shown on the Member page and after a review is submitted.</td>
+                <td><a href="review_tryit.aspx#tryit_service">TryIt 4</a></td>
+            </tr>
+            <tr>
+                <td>Nathan</td>
+                <td>User control (rating_form.ascx)</td>
+                <td>Submit review</td>
+                <td>facility id (int); rating (int): 1-10 dropdown; comment (string)</td>
+                <td>string message shown in the control</td>
+                <td>Reusable review form. Restores an unsubmitted draft from session state and submits through add_review under the logged in member's name. Used on the Member page.</td>
+                <td><a href="review_tryit.aspx#tryit_control">TryIt 5</a></td>
+            </tr>
+            <tr>
+                <td>Nathan</td>
+                <td>Session state (session_helper.cs)</td>
+                <td>get/set user_name, selected_facility_id, draft_rating, draft_comment</td>
+                <td>string values</td>
+                <td>string values</td>
+                <td>Keeps the member name, the selected facility and the draft review for the browser session. The draft is saved on every postback, so a half written review survives page changes.</td>
+                <td><a href="review_tryit.aspx#tryit_session">TryIt 6</a></td>
+            </tr>
+            <tr>
+                <td>Nathan</td>
+                <td>Cookie (cookie_helper.cs)</td>
+                <td>get/set/clear last_facility_id</td>
+                <td>facility_id (string)</td>
+                <td>string: stored facility id, empty when there is no cookie</td>
+                <td>Remembers the last facility a member viewed for 30 days. The Member page review section opens on that facility on the next visit, even after the session ends.</td>
+                <td><a href="review_tryit.aspx#tryit_cookie">TryIt 7</a></td>
+            </tr>
+            <tr>
+                <td>Nathan</td>
+                <td>Member page section (member_reviews.ascx) + XML file (Reviews.xml)</td>
+                <td>Facility reviews</td>
+                <td>facility picked from Facilities.xml</td>
+                <td>none (page section)</td>
+                <td>Review section on the Member page: pick a facility from Facilities.xml, see its reviews and average, and leave a review. Ties together the service, rating form, session state and cookie.</td>
+                <td>Member page (log in first)</td>
+            </tr>
