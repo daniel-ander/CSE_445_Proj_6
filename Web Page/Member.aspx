@@ -1,4 +1,5 @@
 <%@ Page Title="Member" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Member.aspx.cs" Inherits="CSE445_Proj_5_WebPage.Member" %>
+<%@ Register Src="~/member_reviews.ascx" TagPrefix="uc" TagName="member_reviews" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h2>Member Page</h2>
@@ -28,4 +29,7 @@
 
         <asp:Label runat="server" ID="lblMessage" />
     </asp:Panel>
+    <%-- Nathan: facility review section (member_reviews.ascx) --%>
+    <hr />
+    <uc:member_reviews ID="ucMemberReviews" runat="server" />
 </asp:Content>
