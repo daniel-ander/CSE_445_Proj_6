@@ -10,9 +10,9 @@ namespace CSE445_Proj_5_WebPage
         {
             lblUser.Text = User.Identity.Name;
 
+            // ensures patient profile is only visible and loads for members and on GET requests
             pnlProfile.Visible = AccountManager.GetRole(User.Identity.Name) == "Member";
-
-            if (!IsPostBack && pnlProfile.Visible )
+            if (Request.HttpMethod == "GET" && pnlProfile.Visible )
             {
                 LoadProfile();
             }
@@ -39,6 +39,7 @@ namespace CSE445_Proj_5_WebPage
 
             try
             {
+                // Use patientprofileservice to load patientprofile info
                 using(PatientProfileService service = new PatientProfileService())
                 {
                     PatientProfile profile = service.GetProfile(patientId);
@@ -65,6 +66,7 @@ namespace CSE445_Proj_5_WebPage
         {
             string username = User.Identity.Name;
 
+            // only members have access to modifying their patient profile
             if (AccountManager.GetRole(username) != "Member")
             {
                 return;
@@ -80,13 +82,15 @@ namespace CSE445_Proj_5_WebPage
                 return;
             }
 
+
             string patientId = AccountManager.GetPatientId(username);
 
             try
             {
+                // use patientProfileService to save or update patient profile data
                 using (PatientProfileService service = new PatientProfileService())
                 {
-                    // either create an account or update an existing one
+                    // either create an account or update an existing one depending on if a matching patientId is present
                     if (string.IsNullOrWhiteSpace(patientId))
                     {
                         patientId = service.CreateProfile(name, email, zipCode);

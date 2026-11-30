@@ -14,6 +14,7 @@ namespace CSE445_Proj_5_WebPage
     {
         private static readonly object fileLock = new object();
 
+        // xml file locations
         private static string MemberPath => HostingEnvironment.MapPath("~/App_Data/Member.xml");
         private static string StaffPath => HostingEnvironment.MapPath("~/App_Data/Staff.xml");
         
@@ -29,6 +30,7 @@ namespace CSE445_Proj_5_WebPage
 
             XDocument document = XDocument.Load(path);
 
+            // return account with matching username in given file
             return document.Root.Elements("Account")
                 .FirstOrDefault(account =>
                     string.Equals(
@@ -53,6 +55,7 @@ namespace CSE445_Proj_5_WebPage
 
             lock (fileLock)
             {
+                // if user is staff, get account to verify password. Return role
                 XElement staff = FindAccount(StaffPath, username);
                 if (staff != null)
                 {
@@ -63,6 +66,7 @@ namespace CSE445_Proj_5_WebPage
                     return null;
                 }
 
+                // if user is member, get account to verify password. Return role
                 XElement member = FindAccount(MemberPath, username);
                 if (member != null)
                 {
@@ -85,6 +89,7 @@ namespace CSE445_Proj_5_WebPage
 
             lock (fileLock)
             {
+                // search file paths for the user and return their role
                 if (FindAccount(StaffPath, username) != null)
                 {
                     return "Staff";
@@ -112,20 +117,21 @@ namespace CSE445_Proj_5_WebPage
 
             lock (fileLock)
             {
-                // no duplicate usernames
+                // Return false if username already exists
                 if (FindAccount(StaffPath, username) != null || FindAccount(MemberPath, username) != null)
                 {
                     return false;
                 }
 
+                // Create new member in Member.xml for the new account 
                 XDocument document = XDocument.Load(MemberPath);
-
                 XElement account = new XElement(
                     "Account",
                     new XElement("Username", username),
                     new XElement("PasswordHash", PasswordHasher.HashPassword(password))
                 );
 
+                // save changes
                 document.Root.Add(account);
                 document.Save(MemberPath);
 
@@ -140,6 +146,7 @@ namespace CSE445_Proj_5_WebPage
         {
             lock (fileLock)
             {
+                // search for account and return their PatientId.
                 XElement account = FindAccount(MemberPath, username);
 
                 if (account == null)
@@ -163,24 +170,24 @@ namespace CSE445_Proj_5_WebPage
 
             lock (fileLock)
             {
+                // search Member.xml for matching username to ensure user exists
                 XDocument document = XDocument.Load(MemberPath);
-                
                 XElement account = document.Root.Elements("Account").FirstOrDefault(ac => 
                     string.Equals((string)ac.Element("Username"), username, StringComparison.OrdinalIgnoreCase)
                 );
-                
 
                 if (account == null)
                 {
                     return false;
                 }
 
-                /// patientId needs to already be empty
+                /// patientId needs to already be empty so we do not override an ID
                 if (!string.IsNullOrWhiteSpace((string)account.Element("PatientId")))
                 {
                     return false;
                 }
 
+                // add a PatientId
                 account.SetElementValue("PatientId", patientId);
                 document.Save(MemberPath);
 
