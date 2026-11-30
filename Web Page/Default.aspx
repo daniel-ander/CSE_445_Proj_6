@@ -82,6 +82,7 @@
                     <li>Add the same facility again. The page shows "A facility with that name and ZIP code already exists."</li>
                     <li>A ZIP code such as <code>123</code> shows "ZIP must be 5 digits."</li>
                     <li>Click <em>Remove</em> next to Test Clinic. The counts return to 5 and 2.</li>
+                    <li>Each facility has a permanent ID shown in the list. Test Clinic gets ID 6. Add it again after removing it and it gets ID 7, because IDs are never reused. The other facilities keep their IDs, so their reviews on the Member page stay with the right facility.</li>
                     <li>A logged-in member who is not on the staff list is sent back to this page with a "no staff access" message.</li>
                 </ul>
                 The counts in steps 1 and 2 assume the default facility list. Staff changes are saved, so they change these counts.
@@ -147,7 +148,7 @@
                 <td>Nathan Gentala</td>
                 <td>Web service (WCF/SOAP, review_service.svc)</td>
                 <td>add_review</td>
-                <td>facility_id (int): position in Facilities.xml, 1 = first; user_name (string); rating (int): 1-10; comment (string): max 500 chars</td>
+                <td>facility_id (int): the facility's permanent ID in Facilities.xml (shown on the Staff page); user_name (string); rating (int): 1-10; comment (string): max 500 chars</td>
                 <td>string: "Review saved" or the reason it was rejected</td>
                 <td>Validates a review and stores it in Reviews.xml on the server (XML permanent storage). Used by the rating form on the Member page. Deployed at: <%= new Uri(Request.Url, "../Page10/review_service.svc").AbsoluteUri %></td>
                 <td><a href="review_tryit.aspx#tryit_service">TryIt 4</a></td>

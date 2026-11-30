@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- default generated sample data -->
-<Facilities>
+<!-- default generated sample data.
+     Id is permanent: reviews in Reviews.xml point to it, so it never changes or gets reused.
+     nextId is the Id the next added facility will get. -->
+<Facilities nextId="6">
   <Facility>
+    <Id>1</Id>
     <Name>Desert Valley Medical Center</Name>
     <Type>Hospital</Type>
     <Address>100 Main St</Address>
@@ -9,6 +12,7 @@
     <Zip>85281</Zip>
   </Facility>
   <Facility>
+    <Id>2</Id>
     <Name>Lakeside Urgent Care</Name>
     <Type>Urgent Care</Type>
     <Address>220 Lake Dr</Address>
@@ -16,6 +20,7 @@
     <Zip>85282</Zip>
   </Facility>
   <Facility>
+    <Id>3</Id>
     <Name>Sunrise Family Clinic</Name>
     <Type>Clinic</Type>
     <Address>45 Sunrise Ave</Address>
@@ -23,6 +28,7 @@
     <Zip>85201</Zip>
   </Facility>
   <Facility>
+    <Id>4</Id>
     <Name>Mesa General Hospital</Name>
     <Type>Hospital</Type>
     <Address>900 Center Rd</Address>
@@ -30,6 +36,7 @@
     <Zip>85202</Zip>
   </Facility>
   <Facility>
+    <Id>5</Id>
     <Name>Phoenix Community Health</Name>
     <Type>Clinic</Type>
     <Address>12 Central Ave</Address>

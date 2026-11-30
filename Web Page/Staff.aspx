@@ -23,9 +23,10 @@
     <div class="staff-section">
         <h3>Facilities</h3>
         <asp:GridView ID="gvFacilities" runat="server" AutoGenerateColumns="false"
-            DataKeyNames="Name,Zip" CssClass="table table-sm table-bordered"
+            DataKeyNames="Id,Name" CssClass="table table-sm table-bordered"
             OnRowDeleting="gvFacilities_RowDeleting" EmptyDataText="No facilities.">
             <Columns>
+                <asp:BoundField DataField="Id" HeaderText="ID" />
                 <asp:BoundField DataField="Name" HeaderText="Name" />
                 <asp:BoundField DataField="Type" HeaderText="Type" />
                 <asp:BoundField DataField="Address" HeaderText="Address" />

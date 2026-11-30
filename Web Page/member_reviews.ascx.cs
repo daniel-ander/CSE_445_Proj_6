@@ -11,7 +11,7 @@ namespace review_app
 
     //  what it does
     //   - fills a dropdown with the facilities Global.asax loaded from Facilities.xml
-    //     (facility id = position in that file, 1 = first facility)
+    //     (facility id = the facility's permanent <Id> in that file)
     //   - picks the starting facility from session state, then the cookie, then the first one
     //   - shows the reviews and average rating from the review service for that facility
     //   - hands the facility to rating_form so the member can leave a review
@@ -77,7 +77,7 @@ namespace review_app
 
         //  helpers
 
-        // one dropdown item per facility, value = position in Facilities.xml
+        // one dropdown item per facility, value = the facility's permanent Id in Facilities.xml
         private void fill_facility_list()
         {
             ddl_facility.Items.Clear();
@@ -92,8 +92,9 @@ namespace review_app
 
             for (int my_var2 = 0; my_var2 < my_var1.Count; my_var2++)
             {
-                // my_var3 = id shown to the service, starts at 1
-                string my_var3 = (my_var2 + 1).ToString();
+                // my_var3 = id shown to the service: the facility's permanent Id from Facilities.xml,
+                // so reviews stay on the right facility when staff add or remove facilities
+                string my_var3 = my_var1[my_var2].Id.ToString();
 
                 ddl_facility.Items.Add(new ListItem(
                     my_var3 + " - " + my_var1[my_var2].Name + " (" + my_var1[my_var2].City + ")",
