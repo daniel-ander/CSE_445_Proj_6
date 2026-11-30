@@ -104,13 +104,15 @@ namespace CSE445_Proj_5_WebPage
                 bool duplicate = list.Any(f =>
                     string.Equals(f.Name, facility.Name, StringComparison.OrdinalIgnoreCase) && f.Zip == facility.Zip);
                 if (duplicate) return "A facility with that name and ZIP code already exists.";
+                // new permanent ID, never reused (reviews point to it)
+                facility.Id = FacilityData.NextId(FacilitiesPath, list);
                 list.Add(facility);
                 return null;
             });
 
             if (error == null)
             {
-                ShowMessage("Added " + facility.Name + ".", false);
+                ShowMessage("Added " + facility.Name + " (ID " + facility.Id + ").", false);
                 txtFacName.Text = txtFacAddress.Text = txtFacCity.Text = txtFacZip.Text = "";
                 BindFacilities();
             }
@@ -122,12 +124,13 @@ namespace CSE445_Proj_5_WebPage
 
         protected void gvFacilities_RowDeleting(object sender, GridViewDeleteEventArgs e)
         {
+            int id = (int)gvFacilities.DataKeys[e.RowIndex].Values["Id"];
             string name = (string)gvFacilities.DataKeys[e.RowIndex].Values["Name"];
-            string zip = (string)gvFacilities.DataKeys[e.RowIndex].Values["Zip"];
 
             string error = UpdateFacilities(list =>
             {
-                int removed = list.RemoveAll(f => f.Name == name && f.Zip == zip);
+                // remove by permanent ID; the other facilities keep their IDs
+                int removed = list.RemoveAll(f => f.Id == id);
                 return removed == 0 ? "That facility was already removed." : null;
             });
 

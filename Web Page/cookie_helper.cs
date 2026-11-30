@@ -11,7 +11,7 @@ namespace review_app
     // after the session times out or the browser is closed and opened again.
     //
     //   cookie name:  last_facility_id
-    //   value:        facility id (position in Facilities.xml, 1 = first facility)
+    //   value:        facility id (the facility's permanent <Id> in Facilities.xml)
     //   expires:      30 days after the last time it was written
     public static class cookie_helper
     {
