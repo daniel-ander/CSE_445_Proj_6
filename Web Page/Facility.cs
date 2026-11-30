@@ -64,6 +64,25 @@ namespace CSE445_Proj_5_WebPage
         }
 
         /// <summary>
+        /// Writes the facility list to Facilities.xml (overwrites the file).
+        /// Used by the Staff page when an admin adds or removes a facility.
+        /// </summary>
+        /// <param name="xmlPath">Full path to Facilities.xml</param>
+        /// <param name="facilities">The full list to save</param>
+        public static void Save(string xmlPath, List<Facility> facilities)
+        {
+            var doc = new XDocument(
+                new XElement("Facilities",
+                    facilities.Select(f => new XElement("Facility",
+                        new XElement("Name", f.Name ?? ""),
+                        new XElement("Type", f.Type ?? ""),
+                        new XElement("Address", f.Address ?? ""),
+                        new XElement("City", f.City ?? ""),
+                        new XElement("Zip", f.Zip ?? "")))));
+            doc.Save(xmlPath);
+        }
+
+        /// <summary>
         /// Finds facilities whose city contains the query (case-insensitive)
         /// or whose ZIP code matches it exactly.
         /// </summary>
