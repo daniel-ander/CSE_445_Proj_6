@@ -77,5 +77,4 @@
             ValidationGroup="Facility" CssClass="btn btn-primary btn-sm" />
     </div>
 
-    <%-- Staff accounts (list and add) go here once AccountManager has AddStaff and a list function. --%>
 </asp:Content>

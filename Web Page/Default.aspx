@@ -106,7 +106,9 @@
             </li>
         </ol>
 
-        <h2>Service Directory</h2>
+        <h2>Service Directory (Application and Components Summary Table)</h2>
+        <p><strong>Percentage of overall contribution:</strong>
+            Daniel Anderson: 33.33%, Trevor DeMay: 33.33%, Nathan Gentala: 33.33%</p>
         <table class="table table-bordered dir">
             <tr>
                 <th>Provider</th>

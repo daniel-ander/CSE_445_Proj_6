@@ -40,7 +40,7 @@ namespace CSE445_Proj_5_WebPage {
                 // Local run: use the endpoint from web.config (localhost)
                 client = new ServiceReference1.PharmacyFinderClient();
             } else {
-                // Webstrar: the service is in Page9, default is on page 6
+                // WebStrar: this page is in Page0 and the service is in Page9, so use a relative address
                 var address = new EndpointAddress(new Uri(Request.Url, "../Page9/PharmacyFinder.svc"));
                 client = new ServiceReference1.PharmacyFinderClient(new BasicHttpBinding(), address);
             }
