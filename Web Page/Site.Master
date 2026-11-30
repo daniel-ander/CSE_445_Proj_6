@@ -49,12 +49,12 @@
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Member">Member</a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Staff">Staff</a></li>
-                        <%-- TODO: add a Sign up link here once the sign-up page exists. --%>
                     </ul>
                     <!-- Right side: login state. Shows "Signed in as ... | Sign out" or a Log in link. -->
                     <asp:LoginView ID="lvNavLogin" runat="server">
                         <AnonymousTemplate>
                             <ul class="navbar-nav">
+                                <li class="nav-item"><a class="nav-link" runat="server" href="~/Register">Sign up</a></li>
                                 <li class="nav-item"><a class="nav-link" runat="server" href="~/Login">Log in</a></li>
                             </ul>
                         </AnonymousTemplate>
