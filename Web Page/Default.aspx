@@ -16,7 +16,7 @@
             <a href="<%= Request.Url.AbsoluteUri %>"><%= Request.Url.AbsoluteUri %></a></p>
 
         <p><strong>WebStar Patient Profile Web Service:</strong>
-            <a href="../Page7/PatientProfileService.asmx">Patient Profile Web Service</a>
+            <a href="<%= new Uri(Request.Url, "../Page7/PatientProfileService.asmx").AbsoluteUri %>">Patient Profile Web Service</a>
         </p>
 
         <h2>About</h2>
